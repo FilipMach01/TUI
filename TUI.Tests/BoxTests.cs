@@ -1,0 +1,22 @@
+using Xunit;
+
+namespace TUI.Tests;
+
+public class BoxTests
+{
+    [Fact]
+    public void Draw_OneLine_DrawsBorderAroundIt()
+    {
+        var box = Box.Draw("Hi");
+
+        Assert.Equal("╭──╮\n│Hi│\n╰──╯", box);
+    }
+
+    [Fact]
+    public void Draw_TwoLinesOfDifferentLength_PadsShorterLineToLongest()
+    {
+        var box = Box.Draw("Hi\nthere");
+
+        Assert.Equal("╭─────╮\n│Hi   │\n│there│\n╰─────╯", box);
+    }
+}
