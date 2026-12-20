@@ -11,4 +11,12 @@ public class LayoutTests
 
         Assert.Equal("ab ef\ncd gh", result);
     }
+
+    [Fact]
+    public void SideBySide_FirstBlockHasLinesOfDifferentLength_PadsLinesToTheBlockWidth()
+    {
+        var result = Layout.SideBySide(["a\nbb", "c\nd"]);
+
+        Assert.Equal("a  c\nbb d", result);
+    }
 }

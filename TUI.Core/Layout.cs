@@ -9,23 +9,45 @@ public class Layout
         {
             blocks.Add(multiline.Split("\n"));
         }
-
-        int maxwidth = 0;
+        int length = 0;
         foreach (string[] lines in blocks)
         {
-            if (lines.Length > maxwidth)
+            foreach (string line in lines)
             {
-                maxwidth = lines.Length;
+                if (line.Length > length)
+                {
+                    length = line.Length;
+                }
+            }
+        }
+        
+        int maxHeight = 0;
+        foreach (string[] lines in blocks)
+        {
+            if (lines.Length > maxHeight)
+            {
+                maxHeight = lines.Length;
             }
         }
 
         string output = "";
-        for (int i = 0; i < maxwidth; i++)
+        for (int row = 0; row < maxHeight; row++)
         {
-            output += "\n";
-            for (int y = 0; y < blocks.Count; y++)
+            for (int block = 0; block < blocks.Count; block++)
             {
-                output += blocks[y][i];
+                string current = blocks[block][row];
+                string currentPadRight = current.PadRight(length);
+                output += currentPadRight;
+                if (block < blocks.Count - 1)
+                {
+                    output += " ";
+                    
+                }
+            }
+
+            if (row < maxHeight - 1)
+            {
+                output += "\n";
             }
         }
 
