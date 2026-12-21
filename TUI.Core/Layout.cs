@@ -5,22 +5,29 @@ public class Layout
     public static string SideBySide(string[] input)
     {
         List<string[]> blocks = new List<string[]>();
+        List<int> lengths = new List<int>();
+
+
         foreach (string multiline in input)
         {
             blocks.Add(multiline.Split("\n"));
         }
-        int length = 0;
+
+
         foreach (string[] lines in blocks)
         {
+            int maxLenght = 0;
             foreach (string line in lines)
             {
-                if (line.Length > length)
+                if (line.Length > maxLenght)
                 {
-                    length = line.Length;
+                    maxLenght = line.Length;
                 }
             }
+            lengths.Add(maxLenght);
+
         }
-        
+
         int maxHeight = 0;
         foreach (string[] lines in blocks)
         {
@@ -36,12 +43,11 @@ public class Layout
             for (int block = 0; block < blocks.Count; block++)
             {
                 string current = blocks[block][row];
-                string currentPadRight = current.PadRight(length);
+                string currentPadRight = current.PadRight(lengths[block]);
                 output += currentPadRight;
                 if (block < blocks.Count - 1)
                 {
                     output += " ";
-                    
                 }
             }
 
