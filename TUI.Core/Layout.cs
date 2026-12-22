@@ -42,7 +42,7 @@ public class Layout
         {
             for (int block = 0; block < blocks.Count; block++)
             {
-                string current = blocks[block][row];
+                string current = row < blocks[block].Length ? blocks[block][row] : "";
                 string currentPadRight = current.PadRight(lengths[block]);
                 output += currentPadRight;
                 if (block < blocks.Count - 1)

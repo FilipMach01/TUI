@@ -19,4 +19,12 @@ public class LayoutTests
 
         Assert.Equal("a  c\nbb d", result);
     }
+
+    [Fact]
+    public void SideBySide_SecondBlockIsShorter_FillsMissingLinesWithSpaces()
+    {
+        var result = Layout.SideBySide(["ab\ncd", "e"]);
+
+        Assert.Equal("ab e\ncd  ", result);
+    }
 }
