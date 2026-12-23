@@ -19,4 +19,12 @@ public class BoxTests
 
         Assert.Equal("╭─────╮\n│Hi   │\n│there│\n╰─────╯", box);
     }
+
+    [Fact]
+    public void Draw_TextWithWindowsLineEndings_DrawsSameBoxAsWithUnixLineEndings()
+    {
+        var box = Box.Draw("Hi\r\nthere");
+
+        Assert.Equal("╭─────╮\n│Hi   │\n│there│\n╰─────╯", box);
+    }
 }

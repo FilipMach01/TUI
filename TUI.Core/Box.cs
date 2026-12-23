@@ -9,7 +9,12 @@ public static class Box
 
     public static string Draw(string text)
     {
-        string[] lines = text.Split("\n");
+        text = text.Replace("\r\n", "\n");
+        string[] lines = text.Split('\n');
+        foreach (string line in lines)
+        {
+            
+        }
         int length = 0;
         foreach (string line in lines)
         {
