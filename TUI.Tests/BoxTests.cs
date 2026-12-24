@@ -27,4 +27,12 @@ public class BoxTests
 
         Assert.Equal("╭─────╮\n│Hi   │\n│there│\n╰─────╯", box);
     }
+
+    [Fact]
+    public void Draw_WithShortTitle_PutsTitleInTopBorder()
+    {
+        var box = Box.Draw("Hello world", "Hi");
+
+        Assert.Equal("╭─ Hi ──────╮\n│Hello world│\n╰───────────╯", box);
+    }
 }

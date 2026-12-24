@@ -7,14 +7,13 @@ public static class Box
         return new string(c, i);
     }
 
-    public static string Draw(string text)
+    private static string DrawBox(string text, string? title)
     {
+        string? titleSegment = title == null ? null : "─ " + title + " ";
+        int? titleLenght = titleSegment?.Length;
         text = text.Replace("\r\n", "\n");
         string[] lines = text.Split('\n');
-        foreach (string line in lines)
-        {
-            
-        }
+
         int length = 0;
         foreach (string line in lines)
         {
@@ -23,7 +22,8 @@ public static class Box
                 length = line.Length;
             }
         }
-        string borderTop = "╭" + Repeat('─', length) + "╮";
+
+        string borderTop = titleSegment == null || titleLenght == null ?"╭"  +Repeat('─', length) + "╮": "╭" + titleSegment +Repeat('─', length - titleLenght.Value) + "╮";
         string content = borderTop + "\n";
         foreach (string word in lines)
         {
@@ -32,5 +32,15 @@ public static class Box
         
         string borderBot = "╰" + Repeat('─', length) + "╯";
         return content + borderBot;
+    }
+
+    public static string Draw(string text)
+    {
+        return DrawBox(text, null);
+    }
+    
+    public static string Draw(string text, string title)
+    {
+        return DrawBox(text, title);
     }
 }
