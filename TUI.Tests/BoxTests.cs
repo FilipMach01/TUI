@@ -35,4 +35,12 @@ public class BoxTests
 
         Assert.Equal("╭─ Hi ──────╮\n│Hello world│\n╰───────────╯", box);
     }
+
+    [Fact]
+    public void Draw_TitleLongerThanText_WidensBoxToFitTitle()
+    {
+        var box = Box.Draw("Hi", "Hello");
+
+        Assert.Equal("╭─ Hello ─╮\n│Hi       │\n╰─────────╯", box);
+    }
 }

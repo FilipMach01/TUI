@@ -9,8 +9,8 @@ public static class Box
 
     private static string DrawBox(string text, string? title)
     {
-        string? titleSegment = title == null ? null : "─ " + title + " ";
-        int? titleLenght = titleSegment?.Length;
+        string titleSegment = title == null ? "" : "─ " + title + " ";
+        int titleLength = titleSegment.Length;
         text = text.Replace("\r\n", "\n");
         string[] lines = text.Split('\n');
 
@@ -23,11 +23,16 @@ public static class Box
             }
         }
 
-        string borderTop = titleSegment == null || titleLenght == null ?"╭"  +Repeat('─', length) + "╮": "╭" + titleSegment +Repeat('─', length - titleLenght.Value) + "╮";
-        string content = borderTop + "\n";
-        foreach (string word in lines)
+        if (titleSegment.Length > 0 && titleSegment.Length + 1 > length)
         {
-            content += "│" + word.PadRight(length) + "│" + "\n";
+            length = titleLength + 1;
+        }
+
+        string borderTop = "╭"  + titleSegment + Repeat('─', length - titleLength) + "╮";
+        string content = borderTop + "\n";
+        foreach (string line in lines)
+        {
+            content += "│" + line.PadRight(length) + "│" + "\n";
         }
         
         string borderBot = "╰" + Repeat('─', length) + "╯";
