@@ -11,32 +11,23 @@ public static class Box
     {
         string titleSegment = title == null ? "" : "─ " + title + " ";
         int titleLength = titleSegment.Length;
+        int minimumWidth = titleLength + 1;
         text = text.Replace("\r\n", "\n");
         string[] lines = text.Split('\n');
 
-        int length = 0;
+        int width = lines.Max(line => line.Length);
+
+        width = Math.Max(width, minimumWidth);
+
+        string borderTop = "╭"  + titleSegment + Repeat('─', width - titleLength) + "╮";
+        string output = borderTop + "\n";
         foreach (string line in lines)
         {
-            if (line.Length > length)
-            {
-                length = line.Length;
-            }
-        }
-
-        if (titleSegment.Length > 0 && titleSegment.Length + 1 > length)
-        {
-            length = titleLength + 1;
-        }
-
-        string borderTop = "╭"  + titleSegment + Repeat('─', length - titleLength) + "╮";
-        string content = borderTop + "\n";
-        foreach (string line in lines)
-        {
-            content += "│" + line.PadRight(length) + "│" + "\n";
+            output += "│" + line.PadRight(width) + "│" + "\n";
         }
         
-        string borderBot = "╰" + Repeat('─', length) + "╯";
-        return content + borderBot;
+        string borderBot = "╰" + Repeat('─', width) + "╯";
+        return output + borderBot;
     }
 
     public static string Draw(string text)
