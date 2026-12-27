@@ -29,6 +29,14 @@ public class BoxTests
     }
 
     [Fact]
+    public void Draw_EmptyText_DrawsEmptyBox()
+    {
+        var box = Box.Draw("");
+
+        Assert.Equal("╭╮\n││\n╰╯", box);
+    }
+
+    [Fact]
     public void Draw_WithShortTitle_PutsTitleInTopBorder()
     {
         var box = Box.Draw("Hello world", "Hi");

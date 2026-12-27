@@ -11,7 +11,7 @@ public static class Box
     {
         string titleSegment = title == null ? "" : "─ " + title + " ";
         int titleLength = titleSegment.Length;
-        int minimumWidth = titleLength + 1;
+        int minimumWidth = titleLength == 0 ? 0 : titleLength + 1;
         text = text.Replace("\r\n", "\n");
         string[] lines = text.Split('\n');
 
@@ -19,24 +19,18 @@ public static class Box
 
         width = Math.Max(width, minimumWidth);
 
-        string borderTop = "╭"  + titleSegment + Repeat('─', width - titleLength) + "╮";
+        string borderTop = "╭" + titleSegment + Repeat('─', width - titleLength) + "╮";
         string output = borderTop + "\n";
         foreach (string line in lines)
         {
             output += "│" + line.PadRight(width) + "│" + "\n";
         }
-        
+
         string borderBot = "╰" + Repeat('─', width) + "╯";
         return output + borderBot;
     }
-
-    public static string Draw(string text)
-    {
-        return DrawBox(text, null);
-    }
     
-    public static string Draw(string text, string title)
-    {
-        return DrawBox(text, title);
-    }
+    public static string Draw(string text) => DrawBox(text, null);
+    public static string Draw(string text, string title) => DrawBox(text, title);
+   
 }
